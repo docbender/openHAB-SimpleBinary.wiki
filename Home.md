@@ -15,7 +15,7 @@ Binding support openHAB data types listed in the table. Individual item type are
 <table>
   <tr><td><b>Item type</b></td><td><b>Supported data type</b></td><td><b>Notes</b></td></tr>
   <tr><td>Number</td><td>byte,word,dword,float</td><td></td></tr>
-  <tr><td>Color</td><td>hsb,rgb,rgbw</td><td>All color parts are transfered into one DWORD (each color part one BYTE)</td></tr>
+  <tr><td>Color</td><td>hsb,rgb,rgbw</td><td>All color parts are transfered in one DWORD (each color part one BYTE)</td></tr>
   <tr><td>String</td><td>array</td><td>Array of bytes</td></tr>
   <tr><td>Contact</td><td>byte</td><td></td></tr>
   <tr><td>Switch</td><td>byte</td><td></td></tr>
