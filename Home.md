@@ -51,7 +51,7 @@ Configuration format:
   <tr><td>device address</td><td>The device address is number that device is indicated on the bus (for RS485)</td></tr>
   <tr><td>item address</td><td>It is the address under which the data is stored in the target device.</td></tr>
   <tr><td>used data type</td><td>Optional. Allow define data type. See table <i>Supported data types</i></td></tr>
-  <tr><td>direction</td><td>Optional. Can be <b>I</b> - input, <b>O</b> - output or <b>IO</b> - both (default). It is used only for request data from connected devices. So if all device items are outputs only there would be no requesting for data from device.</td></tr>
+  <tr><td>direction</td><td>Optional. Can be <b>I</b> - input, <b>O</b> - output or <b>IO</b> - both (default). It is used only for request data from connected devices. So if all device items are outputs only, there would be no requesting for data from device.</td></tr>
 </table>
 
 Example of binding configuration:
