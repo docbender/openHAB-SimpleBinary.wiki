@@ -9,8 +9,8 @@ Each port has separated configuration (speed, mode). Communication can operate i
 ## Operating modes
 Communication can operate it 2 modes reading data from connected devices - OnScan and OnChange. In OnScan mode all data are reading cyclically. In OnChange mode only new data are sent to openHAB. Each device is polled whether has new data and then sends new data to openHAB.
 
-## Supported data types
-Binding support openHAB data types listed in the table. Individual item type are converted to simple data types such as byte, word, double word, float, array, rgb. For same types may be converted type defined, others has it strictly defined. 
+## 
+Binding support openHAB data types listed in the table. Individual item type are converted to simple data types such as byte, word, double word, float, array, rgb. For same types may be converted type defined, others has it strictly defined. Supported data types
  
 <table>
   <tr><td><b>Item type</b></td><td><b>Supported data type</b></td><td><b>Notes</b></td></tr>
@@ -29,7 +29,7 @@ In openhab.cfg is binding configured this way:
 
     ################################### SimpleBinary Binding ######################################
     #
-    # Select port (ex.: COM1:115000;onscan or COM1:9600). It is possible defined more ports ex. port1,
+    # Select port (ex.: COM1:115000;onscan or /dev/ttyUSB1:9600). It is possible defined more ports ex. port1,
     # port2,port145,... Behind semicolon you can specify data pool control (optional). Options are 
     # onchange(ask configured devices for new data - default) or onscan(read all data every scan).
     # 
@@ -39,5 +39,28 @@ In openhab.cfg is binding configured this way:
 
 ## Item configuration
 
-## Protocol
+Binding specify item configuration is located as usual in the brackets at the end of the configuration line. It consists of three compulsory and two optional parameters. 
 
+Configuration format:
+
+    simplebinary="port name:device address:item address:[used data type]:[direction]"
+
+<table>
+  <tr><td><b>Configuration parameter</b></td><td><b>Description</b></td></tr>
+  <tr><td>port name</td><td>Port name that is specified in binding configuration in openhab.cfg. For <i>simplebinary:port=</i> port name is <b>port</b>. For <i>simplebinary:port1=</i> port name is <b>port1</b>.</td></tr>
+  <tr><td>device address</td><td>The device address is number that device is indicated on the bus (for RS485)</td></tr>
+  <tr><td>item address</td><td>It is the address under which the data is stored in the target device.</td></tr>
+  <tr><td>used data type</td><td>Optional. Allow define data type. See table <i>Supported data types</i></td></tr>
+  <tr><td>direction</td><td>Optional.</td></tr>
+</table>
+
+Example of binding configuration:
+
+    Dimmer    Item01    "Value[%d]"    { simplebinary="port:1:1" }
+    Number    Item02    "Value[%d]"    { simplebinary="port:1:3:dword:IO" }
+    Number    Item03    "Value[%f]"    { simplebinary="port:1:4:float:O" }
+    Number    Item04    "Value[%f]"    { simplebinary="port:1:14:float:I" }
+    String    Item05    "Value[%s]"    { simplebinary="port:2:1:array[32]:O" }
+    Color     TestColor01              { simplebinary="port:2:2:rgb:O" }
+
+## Protocol
