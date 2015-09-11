@@ -14,17 +14,28 @@ Binding support openHAB data types listed in the table. Individual item type are
  
 <table>
   <tr><td><b>Item type</b></td><td><b>Supported data type</b></td><td><b>Notes</b></td></tr>
-  <tr><td>Number</td><td>byte,word,dword,float</td><td></td></tr>
-  <tr><td>Color</td><td>hsb,rgb,rgbw</td><td>All color parts are transfered in one DWORD (each color part one BYTE)</td></tr>
+  <tr><td>Number</td><td>byte, word, dword, float</td><td>Numbers are represent in signed form. Their maximum value depends on the used type.<br>Floating point number is represented by float type. Float is stored in 4 bytes formatted according to IEEE 754.</td></tr>
+  <tr><td>Color</td><td>hsb, rgb, rgbw</td><td>All color parts are transferred in one double word. Each color component corresponds to one byte. Assignment of bytes depending on the chosen data type is following:<br><br>HSB - byte 0 - Hue, 1 - Saturation , 2 - Brightness, 3 - Not used<br>RGB - byte 0 - Red, 1 - Green, 2 - Blue, 3 - Not used<br>RGBW - byte 0 - Red, 1 - Green, 2 - Blue, 3 - White</td></tr>
   <tr><td>String</td><td>array</td><td>Array of bytes</td></tr>
-  <tr><td>Contact</td><td>byte</td><td></td></tr>
-  <tr><td>Switch</td><td>byte</td><td></td></tr>
+  <tr><td>Contact</td><td>byte</td><td>0 - off, 1 - on</td></tr>
+  <tr><td>Switch</td><td>byte</td><td>0 - off, 1 - on</td></tr>
   <tr><td>Dimmer</td><td>byte</td><td></td></tr>
   <tr><td>Rollershutter</td><td>word</td><td>Lower byte for position, upper byte for StopMove/UpDown command - 1-Stop,2-Move,4-Up,8-Down</td></tr>
 </table>
 
 
 ## Binding configuration
+In openhab.cfg is binding configured this way:
+
+    ################################### SimpleBinary Binding ######################################
+    #
+    # Select port (ex.: COM1:115000;onscan or COM1:9600). It is possible defined more ports ex. port1,
+    # port2,port145,... Behind semicolon you can specify data pool control (optional). Options are 
+    # onchange(ask configured devices for new data - default) or onscan(read all data every scan).
+    # 
+    simplebinary:port=COM4:9600;onchange
+    #refresh - check for new data interval - default 10000ms 
+    simplebinary:refresh=2000
 
 ## Item configuration
 
