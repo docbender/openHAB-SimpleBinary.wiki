@@ -9,7 +9,7 @@ Each port has separated configuration (speed, mode). Communication can operate i
 ## Operating modes
 Communication can operate it 2 modes reading data from connected devices - OnScan and OnChange. In OnScan mode all data are reading cyclically. In OnChange mode only new data are sent to openHAB. Each device is polled whether has new data and then sends new data to openHAB.
 
-## 
+## Supported data types
 Binding support openHAB data types listed in the table. Individual item type are converted to simple data types such as byte, word, double word, float, array, rgb. For same types may be converted type defined, others has it strictly defined. Supported data types
  
 <table>
