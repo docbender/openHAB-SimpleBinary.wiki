@@ -16,7 +16,7 @@ Binding support openHAB data types listed in the table. Individual item type are
   <tr><td><b>Item type</b></td><td><b>Supported data type</b></td><td><b>Notes</b></td></tr>
   <tr><td>Number</td><td>byte, word, dword, float</td><td>Numbers are represent in signed form. Their maximum value depends on the used type.<br>Floating point number is represented by float type. Float is stored in 4 bytes formatted according to IEEE 754.</td></tr>
   <tr><td>Color</td><td>hsb, rgb, rgbw</td><td>All color parts are transferred in one double word. Each color component corresponds to one byte. Assignment of bytes depending on the chosen data type is following:<br><br>HSB - byte 0 - Hue, 1 - Saturation , 2 - Brightness, 3 - Not used<br>RGB - byte 0 - Red, 1 - Green, 2 - Blue, 3 - Not used<br>RGBW - byte 0 - Red, 1 - Green, 2 - Blue, 3 - White</td></tr>
-  <tr><td>String</td><td>array</td><td>Array of bytes</td></tr>
+  <tr><td>String</td><td>array</td><td>Array of bytes. Length of array is specified in square brackets behind type definition (e.g. array[32] defines byte array with length 32 bytes)</td></tr>
   <tr><td>Contact</td><td>byte</td><td>0 - off, 1 - on</td></tr>
   <tr><td>Switch</td><td>byte</td><td>0 - off, 1 - on</td></tr>
   <tr><td>Dimmer</td><td>byte</td><td></td></tr>
@@ -64,3 +64,99 @@ Example of binding configuration:
     Color     TestColor01              { simplebinary="port:2:2:rgb:O" }
 
 ## Protocol
+Binding implements master/slave communication model. OpenHAB binding is master and connected devices are slaves. Master sends command and waits for response from slave. Answer should arrived in order tens of milliseconds. However bindings has 2000ms timeout to receive answer.
+
+Communication protocol itself depends on requested operating mode of the device (OnScan / OnChange). Of course device can support both operating modes.
+
+Every packet start with slave address and is followed by message type. Minimum packet length is 4 bytes. Packets are secured with CRC8 which should be enough for short packets.
+
+###Master query for new data - OnChange mode
+On this packet master expecting as answer "data" packet or "no data" packet (message type 0xE2).
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xD0</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0x00</td><td></td></tr>
+  <tr><td>3</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Master query for data with specified address - OnScan mode
+On this packet master expecting as answer "data" packet or "invalid address" packet (message type 0xE4).
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xD1</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>4</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Data packet for data type byte
+This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xDA</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data</td></tr>
+  <tr><td>5</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Data packet for data type word
+This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xDB</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data - high byte</td></tr>
+  <tr><td>5</td><td>0xXX</td><td>Data - low byte</td></tr>
+  <tr><td>6</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Data packet for data type dword
+This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xDC</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data - 4. byte (highest)</td></tr>
+  <tr><td>5</td><td>0xXX</td><td>Data - 3. byte</td></tr>
+  <tr><td>6</td><td>0xXX</td><td>Data - 2. byte</td></tr>
+  <tr><td>7</td><td>0xXX</td><td>Data - 1. byte (lowest)</td></tr>
+  <tr><td>8</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Data packet for type HSB, RGB, RGBW
+This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xDD</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data - 4. byte (highest)</td></tr>
+  <tr><td>5</td><td>0xXX</td><td>Data - 3. byte</td></tr>
+  <tr><td>6</td><td>0xXX</td><td>Data - 2. byte</td></tr>
+  <tr><td>7</td><td>0xXX</td><td>Data - 1. byte (lowest)</td></tr>
+  <tr><td>8</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Data packet for type array
+This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xDE</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data length - high byte</td></tr>
+  <tr><td>5</td><td>0xXX</td><td>Data length - low byte</td></tr>
+  <tr><td>6</td><td>0xXX</td><td>Data</td></tr>
+  <tr><td>...</td><td>0xXX</td><td>Data</td></tr>
+  <tr><td>n-1</td><td>CRC8</td><td></td></tr>
+</table>
