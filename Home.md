@@ -93,6 +93,7 @@ On this packet master expecting as answer "data" packet or "invalid address" pac
 
 ###Data packet for data type byte
 This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+Answer from slave should "done" when everything was right. 
 <table>
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
@@ -105,6 +106,7 @@ This "data" packet could be send by master to write data into slave or by slave 
 
 ###Data packet for data type word
 This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+Answer from slave should "done" when everything was right.
 <table>
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
@@ -118,6 +120,7 @@ This "data" packet could be send by master to write data into slave or by slave 
 
 ###Data packet for data type dword
 This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+Answer from slave should "done" when everything was right.
 <table>
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
@@ -133,6 +136,7 @@ This "data" packet could be send by master to write data into slave or by slave 
 
 ###Data packet for type HSB, RGB, RGBW
 This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+Answer from slave should "done" when everything was right.
 <table>
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
@@ -148,6 +152,7 @@ This "data" packet could be send by master to write data into slave or by slave 
 
 ###Data packet for type array
 This "data" packet could be send by master to write data into slave or by slave as answer for data request.
+Answer from slave should "done" when everything was right.
 <table>
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
@@ -160,3 +165,65 @@ This "data" packet could be send by master to write data into slave or by slave 
   <tr><td>...</td><td>0xXX</td><td>Data</td></tr>
   <tr><td>n-1</td><td>CRC8</td><td></td></tr>
 </table>
+
+###Acknowledge packet - Done
+Answer from slave that data write from master was accepted.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xE0</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0x00</td><td></td></tr>
+  <tr><td>3</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Error packet - Repeat
+Answer that received packet had wrong CRC. On this packet master react by sending last packet again (max. 3 time).
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xE1</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Here is expected CRC8 calculated by slave (master logged it for comparison). </td></tr>
+  <tr><td>3</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Acknowledge packet - No new data
+Slave react with this packet on <b>query for new data in OnChange mode</b> in case that there's no data to send.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xE2</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0x00</td><td></td></tr>
+  <tr><td>3</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Error packet - Unknown data
+Slave react with this packet if received message had unknown/unsupported type.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xE3</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0x00</td><td></td></tr>
+  <tr><td>3</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Error packet - Unknown address
+Slave react with this packet if received message had unknown data item address.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xE4</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0x00</td><td></td></tr>
+  <tr><td>3</td><td>CRC8</td><td></td></tr>
+</table>
+
+###Error packet - Error while saving data
+Slave send this packet when he could not save received data from master.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
+  <tr><td>1</td><td>0xE5</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0x00</td><td></td></tr>
+  <tr><td>3</td><td>CRC8</td><td></td></tr>
+</table>
+
+##Implementation example
