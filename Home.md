@@ -226,4 +226,31 @@ Slave send this packet when he could not save received data from master.
   <tr><td>3</td><td>CRC8</td><td></td></tr>
 </table>
 
-##Implementation example
+##Implementation
+The extent of implementation depends on the required features and data types (see chapter Protocol).
+
+At first device should check if message is correctly received (CRC check). Secondly device should check if message is for him by compare message address and his own assigned address. **If the address is different device must not respond!** Otherwise device must response in corresponding way (see chapter Protocol).
+
+Implementation example for Arduino can be found in repo folder [arduino/SimpleBinaryExample](https://github.com/docbender/openHAB-SimpleBinary/tree/master/arduino/SimpleBinaryExample).
+
+###CRC8 calculation implementation
+
+    char CRC8::evalCRC(char *data, int length)
+    {
+       int crc = 0;
+       int i, j;
+	
+       for(j=0; j < length; j++)
+       {
+          crc ^= (data[j] << 8);
+		
+          for(i=0;i<8;i++)
+          {
+             if((crc & 0x8000) != 0)
+                crc ^= (0x1070 << 3);
+		
+             crc <<= 1;
+          }
+       }	
+       return (char)(crc >> 8);
+    }
