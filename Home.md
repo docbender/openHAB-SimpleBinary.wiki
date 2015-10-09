@@ -231,7 +231,48 @@ The extent of implementation depends on the required features and data types (se
 
 At first device should check if message is correctly received (CRC check). Secondly device should check if message is for him by compare message address and his own assigned address. **If the address is different device must not respond!** Otherwise device must response in corresponding way (see chapter Protocol).
 
+##Implementation example
 Implementation example for Arduino can be found in repo folder [arduino/SimpleBinaryExample](https://github.com/docbender/openHAB-SimpleBinary/tree/master/arduino/SimpleBinaryExample).
+
+It consists of two main classes. Class _simpleBinary_ which contains protocol implementation itself and class _itemData_ which provides item data storage and handling with item.
+
+<br>
+<b>Class simpleBinary</b> - public methods
+<table>
+  <tr><td> </td><td><b>simpleBinary</b>(int uartAddress, int size)<br>Constructor. <br>Parameters: <b>uartAddress</b> - device address at communication line, <b>size</b> - number of exchanged items</td></tr>
+  <tr><td>void</td><td><b>initItem</b>(int idx, int address, itemType type, void (*pFce)(itemData*))<br>Initilize item. <br>Parameters: <b>idx</b> - item index in array, <b>address</b> - item address used during communication, <b>type</b> - item data type, last parameter is pointer to function that is executed on data receive(NULL for no action).</td></tr>
+  <tr><td>void</td><td><b>processSerial</b>()<br>Process data received by UART.</td></tr>
+  <tr><td>bool</td><td><b>checkAddress</b>(int address)<br>Check if address exist in items array.<br>Parameters: <b>address</b> - item address used during communication
+</td></tr>
+  <tr><td>void</td><td><b>readData</b>(int address)<br>Read data on given address and send it to master.<br>Parameters: <b>address</b> - item address used during communication</td></tr>
+  <tr><td>bool</td><td><b>saveByte</b>(int address, char* data)<br>Save byte from given data pointer to addresed item. Return false if target is not expected data type.<br>Parameters: <b>address</b> - item address used during communication, <b>data</b> - pointer to data to save.</td></tr>
+  <tr><td>bool</td><td><b>saveWord</b>(int address, char* data)<br>Save word from given data pointer to addresed item. Return false if target is not expected data type.<br>Parameters: <b>address</b> - item address used during communication, <b>data</b> - pointer to data to save.</td></tr>
+  <tr><td>bool</td><td><b>saveDword</b>(int address, char* data)<br>Save double word from given data pointer to addresed item. Return false if target is not expected data type.<br>Parameters: <b>address</b> - item address used during communication, <b>data</b> - pointer to data to save.</td></tr>
+  <tr><td>bool</td><td><b>saveArray</b>(int address, char *pData, int len)<br>Save byte array from given data pointer to addresed item. Return false if target is not expected data type.<br>Parameters: <b>address</b> - item address used during communication, <b>pData</b> - pointer to data to save, <b>len</b> - array length (byte count)</td></tr>
+  <tr><td>int</td><td><b>size</b>()<br>Return items count.</td></tr>
+</table>
+
+<br>
+<b>Class itemData</b> - public methods
+<table>
+  <tr><td></td><td><b>itemData</b>()<br>Constructor.</td></tr>
+  <tr><td></td><td><b>itemData</b>(int address, itemType type, void (*pFce)(itemData*) )<br>Constructor with item initialization .<br>Parameters: <b>address</b> - item address used during communication, <b>type</b> - item data type, last parameter is pointer to function that is executed on data receive(NULL for no action). </td></tr>
+  <tr><td> </td><td><b>itemData</b>(int address, itemType type, int size, void (*pFce)(itemData*) )<br>Constructor with item initialization for arrays.<br>Parameters: <b>address</b> - item address used during communication, <b>type</b> - item data type, <b>size</b> - data size in bytes, last parameter is pointer to function that is executed on data receive(NULL for no action). </td></tr>
+  <tr><td>void</td><td><b>init</b>(int address, itemType type, void (*pFce)(itemData*))<br>Item initialization .<br>Parameters: <b>address</b> - item address used during communication, <b>type</b> - item data type, last parameter is pointer to function that is executed on data receive(NULL for no action). </td></tr>
+  <tr><td>bool</td><td><b>saveByte</b>(char* data)<br>Save byte from given data pointer. Return false if target is not expected data type.<br>Parameters: <b>data</b> - pointer to data to save.</td></tr>
+  <tr><td>bool</td><td><b>saveWord</b>(char* data)<br>Save word from given data pointer. Return false if target is not expected data type.<br>Parameters: <b>data</b> - pointer to data to save.</td></tr>
+  <tr><td>bool</td><td><b>saveDword</b>(char* data)<br>Save double word from given data pointer. Return false if target is not expected data type.<br>Parameters: <b>data</b> - pointer to data to save/td></tr>
+  <tr><td>bool</td><td><b>saveArray</b>(char *pData, int len)<br>Save array from given data pointer. Return false if target is not expected data type.<br>Parameters: <b>data</b> - pointer to data to save, <b>len</b> - array length (byte count)</td></tr>
+  <tr><td>void</td><td><b>save</b>(float value)<br>Save float value.<br>Parameters: <b>value</b> - value to save</td></tr>
+  <tr><td>int</td><td><b>getAddress</b>()<br>Return item address.</td></tr>
+  <tr><td>void</td><td><b>setNewData</b>()<br>Set item "new data" flag.</td></tr>
+  <tr><td>bool</td><td><b>hasNewData</b>()<br>Check if item has "new data" flag set.</td></tr>
+  <tr><td>char*</td><td><b>getData</b>()<br>Return item data.</td></tr>
+  <tr><td>char*</td><td><b>readNewData</b>()<br>Return item data and reset "new data" flag.</td></tr>
+  <tr><td>itemType</td><td><b>getType</b>()<br>Return item data type.</td></tr>
+  <tr><td>int</td><td><b>getDataLength</b>()<br>Return length of data.</td></tr>
+  <tr><td>void</td><td><b>executeAction</b>()<br>Execute action connected at item initialization.</td></tr>
+</table>
 
 ###CRC8 calculation implementation
 
