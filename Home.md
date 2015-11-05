@@ -29,9 +29,11 @@ In openhab.cfg is binding configured this way:
 
     ################################### SimpleBinary Binding ######################################
     #
-    # Select port (ex.: COM1:115000;onscan or /dev/ttyUSB1:9600). It is possible defined more ports ex. port1,
-    # port2,port145,... Behind semicolon you can specify data pool control (optional). Options are 
-    # onchange(ask configured devices for new data - default) or onscan(read all data every scan).
+    # Select port (ex.: COM1:115000;onscan;forceRTSInv or /dev/ttyUSB1:9600). It is possible defined 
+    # more ports ex. port1, port2,port145,... Behind semicolon you can specify data pool control (optional).    
+    # Options for reach slave data are onchange(ask configured devices for new data - default) 
+    # or onscan(read all data every scan). Option forceRTS or forceRTSInv are for trigger RTS signal
+    # during data send (useful for RS485 converter). 
     # 
     simplebinary:port=COM4:9600;onchange
     #refresh - check for new data interval - default 10000ms 
@@ -62,6 +64,11 @@ Example of binding configuration:
     Number    Item04    "Value[%f]"    { simplebinary="port:1:14:float:I" }
     String    Item05    "Value[%s]"    { simplebinary="port:2:1:array[32]:O" }
     Color     TestColor01              { simplebinary="port:2:2:rgb:O" }
+
+## UART setting
+Binding sets the serial port speed according to user configuration. Other parameters are set as follows: 8 data bits, 1 stop bit, without parity and without flow control. 
+
+Flow control (especially for RS-485 converters) can be provided through RTS pin. This can be turned on by adding _forceRTS_ parameter in binding port configuration. If it is required inverted function of RTS pin, _forceRTSInv_ parameter should be added in configuration instead _forceRTS_.
 
 ## Protocol
 Binding implements master/slave communication model. OpenHAB binding is master and connected devices are slaves. Master sends command and waits for response from slave. Answer should arrived in order tens of milliseconds. However bindings has 2000ms timeout to receive answer.
