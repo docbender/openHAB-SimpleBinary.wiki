@@ -65,6 +65,51 @@ Example of binding configuration:
     String    Item05    "Value[%s]"    { simplebinary="port:2:1:array[32]:O" }
     Color     TestColor01              { simplebinary="port:2:2:rgb:O" }
 
+### Diagnostic item configuration
+Binding itself offers some diagnostic states. There are available statuses for communication port itself and also statuses for connected devices. These statuses can be provided into openHAB if they are properly configured (by use configuration parameter _info_ behind port name or device address). 
+
+Port diagnostic info configuration format:
+
+    simplebinary="port name:info:port status"
+
+Port statuses:
+<table>
+  <tr><td><b>Status</b></td><td><b>Description</b></td></tr>
+  <tr><td>state</td><td></td></tr>
+  <tr><td>previous_state</td><td></td></tr>
+  <tr><td>state_change_time</td><td></td></tr>
+</table>
+
+Device diagnostic info configuration format:
+
+    simplebinary="port name:device address:info:device status"
+
+Device statuses:
+<table>
+  <tr><td><b>Status</b></td><td><b>Description</b></td></tr>
+  <tr><td>state</td><td></td></tr>
+  <tr><td>previous_state</td><td></td></tr>
+  <tr><td>state_change_time</td><td></td></tr>
+  <tr><td>packet_lost</td><td></td></tr>
+</table>
+
+Example of diagnostic item configuration:
+
+    Number    PortState            "Port state [%s]"                 { simplebinary="port:info:state" }
+    Number    PortPreviouState     "Port previous state [%s]"        { simplebinary="port:info:previous_state" }
+    DateTime  PortStateChangeTime  "Port changed [%1$tA, %1$td.%1$tm.%1$tY %1$tT]"    { simplebinary="port:info:state_change_time" }
+
+    Number    Dev01State           "Device 1 state [%s]"             { simplebinary="port:1:info:state" }
+    Number    Dev01PreviouState    "Device 1 previous state [%s]"    { simplebinary="port:1:info:previous_state" }
+    DateTime  Dev01StateChangeTime "Device 1 changed [%1$tA, %1$td.%1$tm.%1$tY %1$tT]" { simplebinary="port:1:info:state_change_time" }
+    Number    Dev01PacketLost      "Device 1 packet lost rate [%s]"  { simplebinary="port:1:info:packet_lost" }
+
+    Number    Dev02State           "Device 2 state [%s]"             { simplebinary="port:2:info:state" }
+    Number    Dev02PreviouState    "Device 2 previous state [%s]"    { simplebinary="port:2:info:previous_state" }
+    DateTime  Dev02StateChangeTime "Device 2 changed [%1$tA, %1$td.%1$tm.%1$tY %1$tT]" { simplebinary="port:2:info:state_change_time" }
+    Number    Dev02PacketLost      "Device 2 packet lost rate [%s]"  { simplebinary="port:2:info:packet_lost" }
+
+
 ## UART setting
 Binding sets the serial port speed according to user configuration. Other parameters are set as follows: 8 data bits, 1 stop bit, without parity and without flow control. 
 
