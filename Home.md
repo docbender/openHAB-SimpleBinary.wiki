@@ -74,10 +74,10 @@ Port diagnostic info configuration format:
 
 Port statuses:
 <table>
-  <tr><td><b>Status</b></td><td><b>Description</b></td></tr>
-  <tr><td>state</td><td></td></tr>
-  <tr><td>previous_state</td><td></td></tr>
-  <tr><td>state_change_time</td><td></td></tr>
+  <tr><td><b>Status</b></td><td><b>Description</b></td><td><b>Returned values</b></td></tr>
+  <tr><td>state</td><td>Return current port status.</td><td>0 - Unknown<br>1 - Listening (opened and ready)<br>2 - Closed<br>3 - Not exist<br>4 - Not available (probably used)</td></tr>
+  <tr><td>previous_state</td><td>Return previous port status</td><td>Same as state</td></tr>
+  <tr><td>state_change_time</td><td>Return time when status was changed</td><td>DateTime value</td></tr>
 </table>
 
 Device diagnostic info configuration format:
@@ -86,11 +86,11 @@ Device diagnostic info configuration format:
 
 Device statuses:
 <table>
-  <tr><td><b>Status</b></td><td><b>Description</b></td></tr>
-  <tr><td>state</td><td></td></tr>
-  <tr><td>previous_state</td><td></td></tr>
-  <tr><td>state_change_time</td><td></td></tr>
-  <tr><td>packet_lost</td><td></td></tr>
+  <tr><td><b>Status</b></td><td><b>Description</b></td><td><b>Returned values</b></td></tr>
+  <tr><td>state</td><td>Return current device status.</td><td>0 - Unknown<br>1 - Connected and answering<br>2 - Not responding<br>3 - Response error (device still wants repeat query - received message had bad CRC)<br>4 - Data error (device report unknown item address, unknown data, unsupported message or error while saving delivered data)</td></tr>
+  <tr><td>previous_state</td><td>Return previous device status</td><td>Same as state</td></tr>
+  <tr><td>state_change_time</td><td>Return time when status was changed</td><td>DateTime value</td></tr>
+  <tr><td>packet_lost</td><td>Return percentage of packet lost (not delivered, bad CRC, ...) within last 5 minutes</td><td>0-100%</td></tr>
 </table>
 
 Example of diagnostic item configuration:
