@@ -302,6 +302,8 @@ It consists of two main classes. Class _simpleBinary_ which contains protocol im
   <tr><td>bool</td><td><b>saveDword</b>(int address, char* data)<br>Save double word from given data pointer to addresed item. Return false if target is not expected data type.<br>Parameters: <b>address</b> - item address used during communication, <b>data</b> - pointer to data to save.</td></tr>
   <tr><td>bool</td><td><b>saveArray</b>(int address, char *pData, int len)<br>Save byte array from given data pointer to addresed item. Return false if target is not expected data type.<br>Parameters: <b>address</b> - item address used during communication, <b>pData</b> - pointer to data to save, <b>len</b> - array length (byte count)</td></tr>
   <tr><td>int</td><td><b>size</b>()<br>Return items count.</td></tr>
+  <tr><td>void</td><td><b>enableRTS</b>(int pinNumber)<br>Enable RTS handling. RTS pin is passed as parameter.</td></tr>
+  <tr><td>void</td><td><b>setSendDelay</b>(unsigned int delayms)<br>Sets delay between receive and transmit message (in ms). Good for communication line stabilization.</td></tr>
 </table>
 
 <br>
