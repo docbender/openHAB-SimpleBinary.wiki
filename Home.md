@@ -1,12 +1,10 @@
 ## Introduction
 
-SimpleBinary is openHAB binding that lest you easily connect small devices like Arduino via serial port.
+SimpleBinary is openHAB binding that lest you easily connect small devices like Arduino via serial port. Binding uses own binary protocol which is easy to implement. The protocol is described below. Implementation example for Arduino is part of repository. 
 
-The goal was to design binding with a simple protocol for exchanging data with DIY devices built on low power / low cost MCU (AVR/Arduino, Freescale, Ti MSP, ...). For this is ideal to use serial port communication with possibility to use RS232 or RS485 as well (multiple devices on one bus is huge advantage). For devices connected to ethernet possibility would be great to use TCP/IP connection on the same protocol.
+It is possible to configure several ports not only one. At one line it is possible to connect several devices (ready for RS422/RS485).
 
-For now serial port communication is supported. It is possible to configure several port not only one. At one line it is possible to connect several devices (ready for RS422/RS485).
-
-Each port has separated configuration (speed, mode). Communication can operate it 2 modes reading data from connected devices - OnScan and OnChange. 
+Each port has separated configuration (speed, mode). Communication can operate in 2 data read modes - OnScan and OnChange. 
 
 ## Operating modes
 Communication can operate it 2 modes reading data from connected devices - OnScan and OnChange. In OnScan mode all data are reading cyclically. In OnChange mode only new data are sent to openHAB. Each device is polled whether has new data and then sends new data to openHAB.
