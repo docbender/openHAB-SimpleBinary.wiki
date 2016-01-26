@@ -138,8 +138,8 @@ On this packet master expecting as answer "data" packet or "invalid address" pac
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
   <tr><td>1</td><td>0xD1</td><td>Message type</td></tr>
-  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
-  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - high byte</td></tr>
   <tr><td>4</td><td>CRC8</td><td></td></tr>
 </table>
 
@@ -150,8 +150,8 @@ Answer from slave should "done" when everything was right.
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
   <tr><td>1</td><td>0xDA</td><td>Message type</td></tr>
-  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
-  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - high byte</td></tr>
   <tr><td>4</td><td>0xXX</td><td>Data</td></tr>
   <tr><td>5</td><td>CRC8</td><td></td></tr>
 </table>
@@ -163,10 +163,10 @@ Answer from slave should "done" when everything was right.
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
   <tr><td>1</td><td>0xDB</td><td>Message type</td></tr>
-  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
-  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
-  <tr><td>4</td><td>0xXX</td><td>Data - high byte</td></tr>
-  <tr><td>5</td><td>0xXX</td><td>Data - low byte</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data - low byte</td></tr>
+  <tr><td>5</td><td>0xXX</td><td>Data - high byte</td></tr>
   <tr><td>6</td><td>CRC8</td><td></td></tr>
 </table>
 
@@ -177,12 +177,12 @@ Answer from slave should "done" when everything was right.
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
   <tr><td>1</td><td>0xDC</td><td>Message type</td></tr>
-  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
-  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
-  <tr><td>4</td><td>0xXX</td><td>Data - 4. byte (highest)</td></tr>
-  <tr><td>5</td><td>0xXX</td><td>Data - 3. byte</td></tr>
-  <tr><td>6</td><td>0xXX</td><td>Data - 2. byte</td></tr>
-  <tr><td>7</td><td>0xXX</td><td>Data - 1. byte (lowest)</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data - 1. byte (lowest)</td></tr>
+  <tr><td>5</td><td>0xXX</td><td>Data - 2. byte</td></tr>
+  <tr><td>6</td><td>0xXX</td><td>Data - 3. byte</td></tr>
+  <tr><td>7</td><td>0xXX</td><td>Data - 4. byte (highest)</td></tr>
   <tr><td>8</td><td>CRC8</td><td></td></tr>
 </table>
 
@@ -193,12 +193,12 @@ Answer from slave should "done" when everything was right.
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
   <tr><td>1</td><td>0xDD</td><td>Message type</td></tr>
-  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
-  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
-  <tr><td>4</td><td>0xXX</td><td>Data - 4. byte (highest)</td></tr>
-  <tr><td>5</td><td>0xXX</td><td>Data - 3. byte</td></tr>
-  <tr><td>6</td><td>0xXX</td><td>Data - 2. byte</td></tr>
-  <tr><td>7</td><td>0xXX</td><td>Data - 1. byte (lowest)</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data - 1. byte (lowest)</td></tr>
+  <tr><td>5</td><td>0xXX</td><td>Data - 2. byte</td></tr>
+  <tr><td>6</td><td>0xXX</td><td>Data - 3. byte</td></tr>
+  <tr><td>7</td><td>0xXX</td><td>Data - 4. byte (highest)</td></tr>
   <tr><td>8</td><td>CRC8</td><td></td></tr>
 </table>
 
@@ -209,10 +209,10 @@ Answer from slave should "done" when everything was right.
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
   <tr><td>1</td><td>0xDE</td><td>Message type</td></tr>
-  <tr><td>2</td><td>0xXX</td><td>Data address - high byte</td></tr>
-  <tr><td>3</td><td>0xXX</td><td>Data address - low byte</td></tr>
-  <tr><td>4</td><td>0xXX</td><td>Data length - high byte</td></tr>
-  <tr><td>5</td><td>0xXX</td><td>Data length - low byte</td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Data address - low byte</td></tr>
+  <tr><td>3</td><td>0xXX</td><td>Data address - high byte</td></tr>
+  <tr><td>4</td><td>0xXX</td><td>Data length - low byte</td></tr>
+  <tr><td>5</td><td>0xXX</td><td>Data length - high byte</td></tr>
   <tr><td>6</td><td>0xXX</td><td>Data</td></tr>
   <tr><td>...</td><td>0xXX</td><td>Data</td></tr>
   <tr><td>n-1</td><td>CRC8</td><td></td></tr>
@@ -317,6 +317,7 @@ It consists of two main classes. Class _simpleBinary_ which contains protocol im
   <tr><td>bool</td><td><b>saveWord</b>(char* data)<br>Save word from given data pointer. Return false if target is not expected data type.<br>Parameters: <b>data</b> - pointer to data to save.</td></tr>
   <tr><td>bool</td><td><b>saveDword</b>(char* data)<br>Save double word from given data pointer. Return false if target is not expected data type.<br>Parameters: <b>data</b> - pointer to data to save/td></tr>
   <tr><td>bool</td><td><b>saveArray</b>(char *pData, int len)<br>Save array from given data pointer. Return false if target is not expected data type.<br>Parameters: <b>data</b> - pointer to data to save, <b>len</b> - array length (byte count)</td></tr>
+  <tr><td>void</td><td><b>save</b>(int value)<br>Save int value.<br>Parameters: <b>value</b> - value to save</td></tr>
   <tr><td>void</td><td><b>save</b>(float value)<br>Save float value.<br>Parameters: <b>value</b> - value to save</td></tr>
   <tr><td>int</td><td><b>getAddress</b>()<br>Return item address.</td></tr>
   <tr><td>void</td><td><b>setNewData</b>()<br>Set item "new data" flag.</td></tr>
