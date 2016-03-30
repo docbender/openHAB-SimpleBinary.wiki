@@ -128,9 +128,12 @@ On this packet master expecting as answer "data" packet or "no data" packet (mes
   <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
   <tr><td>0</td><td>0xXX</td><td>Device slave address</td></tr>
   <tr><td>1</td><td>0xD0</td><td>Message type</td></tr>
-  <tr><td>2</td><td>0x00</td><td></td></tr>
+  <tr><td>2</td><td>0xXX</td><td>Control byte. Supported values:<br>0 - standard (data check only)<br>1 - force all data request</td></tr>
   <tr><td>3</td><td>CRC8</td><td></td></tr>
 </table>
+Control byte of this packet can says type of new data retrieve:
+* _Standard_ (value 0) - only really new data are requested. 
+* _Force all data_ (value 1) - that device should mark all his data as new and send it to master. This message master send when there was connection lost between devices. That because meantime data could be changed, openHAB or device restarted, ....
 
 ###Master query for data with specified address - OnScan mode
 On this packet master expecting as answer "data" packet or "invalid address" packet (message type 0xE4).
