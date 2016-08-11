@@ -281,6 +281,16 @@ Slave send this packet when he could not save received data from master.
   <tr><td>3</td><td>CRC8</td><td></td></tr>
 </table>
 
+###Hi packet
+This packet is for connection model producer/consumer (TCP client/server connection). Client sends this packet after he is connected to server.
+<table>
+  <tr><td><b>Byte</b></td><td><b>Value</b></td><td><b>Description</b></td></tr>
+  <tr><td>0</td><td>0xXX</td><td>Device address</td></tr>
+  <tr><td>1</td><td>0xE6</td><td>Message type</td></tr>
+  <tr><td>2</td><td>0x00</td><td></td></tr>
+  <tr><td>3</td><td>CRC8</td><td></td></tr>
+</table>
+
 ##Implementation
 The extent of implementation depends on the required features and data types (see chapter Protocol).
 
