@@ -20,7 +20,7 @@ Binding support openHAB data types listed in the table. Individual item type are
   <tr><td>Contact</td><td>byte</td><td>0 - off, 1 - on</td></tr>
   <tr><td>Switch</td><td>byte</td><td>0 - off, 1 - on</td></tr>
   <tr><td>Dimmer</td><td>byte</td><td></td></tr>
-  <tr><td>Rollershutter</td><td>word</td><td>Lower byte for position, upper byte for StopMove/UpDown command - 1-Stop,2-Move,4-Up,8-Down</td></tr>
+  <tr><td>Rollershutter</td><td>word</td><td>Lower byte for position, upper byte for StopMove/UpDown command - 1-Move,2-Stop,4-Up,8-Down</td></tr>
 </table>
 
 
